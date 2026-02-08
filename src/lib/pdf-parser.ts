@@ -1,7 +1,3 @@
-import * as pdfjsLib from "pdfjs-dist";
-
-// PDF.js v5+ requires .mjs worker when using ESM
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version || "5.4.530"}/build/pdf.worker.min.mjs`;
 
 export interface ExtractedPage {
     pageNumber: number;
@@ -9,6 +5,11 @@ export interface ExtractedPage {
 }
 
 export async function extractTextFromPDF(file: File): Promise<ExtractedPage[]> {
+    const pdfjsLib = await import("pdfjs-dist");
+    
+    // PDF.js v5+ requires .mjs worker when using ESM
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version || "5.4.530"}/build/pdf.worker.min.mjs`;
+
     const arrayBuffer = await file.arrayBuffer();
     const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
     const numPages = pdf.numPages;

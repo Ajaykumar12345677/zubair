@@ -1,7 +1,7 @@
-import { jsPDF } from "jspdf";
 import { VerificationReport } from "@/types";
 
 export async function generatePDFReport(report: VerificationReport) {
+    const { jsPDF } = await import("jspdf");
     const doc = new jsPDF();
     const margin = 20;
     let y = margin;
